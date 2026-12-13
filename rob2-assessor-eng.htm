@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cochrane RoB 2.0 Assessment Tool (English Version)</title>
+    <meta id="meta-model" name="gemini-model" content="gemini-3.1-pro-preview">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://stat.zanet.biz/js/rob2-ai-eng.js"></script>
+    <style>
+        .resizable-pane {
+            resize: horizontal;
+            overflow: hidden;
+            min-width: 300px;
+            max-width: 80vw;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 16px;
+            height: 16px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1; 
+            border-radius: 8px;
+            border: 4px solid #f1f5f9;
+            background-clip: padding-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8; 
+        }
+
+        textarea {
+            cursor: auto !important;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.left-0{left:0px}.right-0{right:0px}.top-0{top:0px}.top-full{top:100%}.z-10{z-index:10}.z-50{z-index:50}.mx-4{margin-left:1rem;margin-right:1rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mr-3{margin-right:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:0.75rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-screen{height:100vh}.h-3\.5{height:0.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-40{height:10rem}.h-\[80vh\]{height:80vh}.h-full{height:100%}.max-h-32{max-height:8rem}.max-h-60{max-height:15rem}.min-h-0{min-height:0px}.min-h-\[5rem\]{min-height:5rem}.w-1\/2{width:50%}.w-3\.5{width:0.875rem}.w-\[28rem\]{width:28rem}.w-\[65\%\]{width:65%}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize-y{resize:vertical}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-blue-800{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-fuchsia-600{--tw-bg-opacity:1;background-color:rgb(192 38 211 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-opacity-60{--tw-bg-opacity:0.6}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-12{padding-left:3rem;padding-right:3rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-4{padding-left:1rem}.pr-10{padding-right:2.5rem}.pr-3{padding-right:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.before\:absolute::before{content:var(--tw-content);position:absolute}.before\:bottom-full::before{content:var(--tw-content);bottom:100%}.before\:left-6::before{content:var(--tw-content);left:1.5rem}.before\:border-4::before{content:var(--tw-content);border-width:4px}.before\:border-transparent::before{content:var(--tw-content);border-color:transparent}.before\:border-b-slate-800::before{content:var(--tw-content);--tw-border-opacity:1;border-bottom-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.before\:content-\[\'\'\]::before{--tw-content:'';content:var(--tw-content)}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-fuchsia-700:hover{--tw-bg-opacity:1;background-color:rgb(162 28 175 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}.group:hover .group-hover\:block{display:block}.group:hover .group-hover\:opacity-100{opacity:1}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-y-0{top:0px;bottom:0px}.left-0{left:0px}.right-0{right:0px}.top-0{top:0px}.top-full{top:100%}.z-10{z-index:10}.z-50{z-index:50}.mx-4{margin-left:1rem;margin-right:1rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mr-3{margin-right:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:0.75rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-screen{height:100vh}.h-3\.5{height:0.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-40{height:10rem}.h-\[80vh\]{height:80vh}.h-full{height:100%}.max-h-32{max-height:8rem}.max-h-60{max-height:15rem}.min-h-0{min-height:0px}.min-h-\[5rem\]{min-height:5rem}.w-1\/2{width:50%}.w-3\.5{width:0.875rem}.w-\[28rem\]{width:28rem}.w-\[65\%\]{width:65%}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-help{cursor:help}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.resize-y{resize:vertical}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-lg{border-top-left-radius:0.5rem;border-top-right-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-700{--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-blue-800{--tw-bg-opacity:1;background-color:rgb(30 64 175 / var(--tw-bg-opacity, 1))}.bg-blue-900{--tw-bg-opacity:1;background-color:rgb(30 58 138 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-fuchsia-600{--tw-bg-opacity:1;background-color:rgb(192 38 211 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-opacity-60{--tw-bg-opacity:0.6}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-12{padding-left:3rem;padding-right:3rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-4{padding-left:1rem}.pr-10{padding-right:2.5rem}.pr-3{padding-right:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.before\:absolute::before{content:var(--tw-content);position:absolute}.before\:bottom-full::before{content:var(--tw-content);bottom:100%}.before\:left-6::before{content:var(--tw-content);left:1.5rem}.before\:border-4::before{content:var(--tw-content);border-width:4px}.before\:border-transparent::before{content:var(--tw-content);border-color:transparent}.before\:border-b-slate-800::before{content:var(--tw-content);--tw-border-opacity:1;border-bottom-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.before\:content-\[\'\'\]::before{--tw-content:'';content:var(--tw-content)}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-fuchsia-700:hover{--tw-bg-opacity:1;background-color:rgb(162 28 175 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-50:disabled{opacity:0.5}.group:hover .group-hover\:block{display:block}.group:hover .group-hover\:opacity-100{opacity:1}</style></head>
+<body class="bg-slate-50 h-screen flex flex-col overflow-hidden text-slate-800">
+    
+    <header class="bg-blue-800 text-white p-4 shadow-md flex justify-between items-center z-10 shrink-0">
+        <h1 class="text-xl font-bold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-microscope"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+            Cochrane RoB 2.0 Assessment Tool (Parallel RCT)
+        </h1>
+        <button id="btn-settings" onclick="openSettingsModal()" class="hover:bg-blue-700 bg-blue-900 px-3 py-2 rounded shadow-sm border border-blue-700 transition-colors flex items-center gap-2" title="Gemini API Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-key"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle></svg>
+            <span class="text-sm font-medium">Settings</span>
+        </button>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden">
+        
+        <section class="resizable-pane w-[65%] bg-slate-300 border-r border-slate-400 flex flex-col shadow-inner shrink-0 relative">
+            <div class="p-3 bg-slate-100 border-b border-slate-300 font-semibold flex flex-col gap-3 shrink-0 z-10">
+                <div class="flex justify-between items-center">
+                    <span class="flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                        Target Study Viewer
+                    </span>
+                    <span id="target-study-status" class="text-xs px-2 py-1 bg-slate-200 text-slate-600 rounded">Not loaded</span>
+                </div>
+                <div id="outcome-selector-container" class="hidden flex flex-row gap-4 bg-white p-3 mt-3 rounded border border-slate-200 shadow-sm text-sm">
+                    <div class="flex-1 flex flex-col gap-2 w-1/2">
+                        <span class="font-bold text-slate-700 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Target Outcome
+                        </span>
+                        <div id="outcome-radio-list" class="flex flex-col gap-1.5 mt-1 max-h-32 overflow-y-auto p-1">
+                        </div>
+                    </div>
+                    <div class="flex-1 flex flex-col gap-2 border-l border-slate-200 pl-4 w-1/2">
+                        <span class="font-bold text-slate-700 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                            PIC Information
+                        </span>
+                        <textarea id="pic-textarea" class="w-full h-full min-h-[5rem] p-2 text-xs border border-slate-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 resize-y" placeholder="Waiting for extraction..."></textarea>
+                    </div>
+                </div>
+                <div id="study-info-bar" class="hidden flex items-center justify-between bg-white p-2 rounded border border-slate-200 shadow-sm text-sm">
+                    <span id="study-author-year" class="font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded text-xs border border-slate-200">Extracting...</span>
+                    
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-1.5" title="Domains 1 to 5">
+                            <div id="circle-d1" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent" title="Domain 1"></div>
+                            <div id="circle-d2" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent" title="Domain 2"></div>
+                            <div id="circle-d3" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent" title="Domain 3"></div>
+                            <div id="circle-d4" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent" title="Domain 4"></div>
+                            <div id="circle-d5" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent" title="Domain 5"></div>
+                        </div>
+                        
+                        <div class="w-px h-4 bg-slate-300"></div>
+                        
+                        <div class="flex items-center" title="Overall Summary">
+                            <div id="circle-summary" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent"></div>
+                        </div>
+                        
+                        <button id="btn-copy-scores" onclick="copyScoresToClipboard()" class="ml-2 flex items-center gap-1 bg-blue-50 hover:bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-semibold transition-colors border border-blue-200" title="Copy as TSV (0, -1, -2)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="pdf-scroll-container" class="flex-1 overflow-auto flex flex-col items-center gap-6 py-6 px-12 w-full h-full relative">
+                <div class="text-center text-slate-500 flex flex-col items-center mt-20">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-search mb-4 text-slate-400"><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"></path><path d="m9 18-1.5-1.5"></path><circle cx="5" cy="14" r="3"></circle></svg>
+                    Click "2. Target Study" on the right panel to load the trial PDF.
+                </div>
+            </div>
+        </section>
+
+        <section class="flex-1 flex flex-col bg-slate-50 overflow-auto relative">
+            
+            <div class="p-4 border-b border-slate-200 bg-white sticky top-0 z-10 shadow-sm shrink-0">
+                <div class="flex gap-2 mb-2">
+                    <button id="btn-read-guidance" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-2 py-2 rounded shadow flex items-center justify-center gap-1.5 transition-colors text-sm font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        1. Guidance
+                    </button>
+                    <button id="btn-open-study" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-2 rounded shadow flex items-center justify-center gap-1.5 transition-colors text-sm font-medium">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>
+                        2. Target Study
+                    </button>
+                    <button id="btn-read-protocol" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white px-2 py-2 rounded shadow flex items-center justify-center gap-1.5 transition-colors text-sm font-medium" title="Load Study Protocol or Registry PDF (Optional)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+                        3. Protocol (Opt.)
+                    </button>
+                </div>
+                <div class="flex gap-2 mb-3">
+                    <button onclick="exportReport()" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1.5 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors text-xs font-bold" title="Export report to a format readable by Word or Google Docs">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+                        Export Doc
+                    </button>
+                    <button onclick="exportPDFAsPNG()" id="btn-export-png" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1.5 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors text-xs font-bold" title="Save marked-up PDF pages as a single ZIP file">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+                        Save PNGs (ZIP)
+                    </button>
+                    <button onclick="exportFullReportHTML()" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1.5 rounded shadow-sm flex items-center justify-center gap-1.5 transition-colors text-xs font-bold" title="Save this entire interactive HTML page including marked-up PDF and results">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Save Web Report
+                    </button>
+                </div>
+
+                <div class="flex gap-4 mb-2 text-sm px-3 py-2 bg-slate-100 rounded border border-slate-200">
+                    <span class="font-semibold text-slate-700 flex items-center gap-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-600"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                        Effect of interest:
+                    </span>
+                    <label class="flex items-center gap-1.5 cursor-pointer hover:text-indigo-600 transition-colors">
+                        <input type="radio" name="effect-of-interest" value="itt" checked="" onchange="initializePrompts()" class="text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span class="font-medium">Intention-to-treat (ITT)</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer hover:text-indigo-600 transition-colors">
+                        <input type="radio" name="effect-of-interest" value="per-protocol" onchange="initializePrompts()" class="text-blue-600 focus:ring-blue-500 cursor-pointer">
+                        <span class="font-medium">Per-protocol</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-col gap-1 mt-2">
+                    <div id="guidance-status" class="text-xs text-amber-600 font-medium flex items-center gap-1">
+                        <span>⚠️ Guidance PDF is not loaded yet.</span>
+                    </div>
+                    <div id="protocol-status" class="text-xs text-slate-500 font-medium flex items-center gap-1">
+                        <span>ℹ️ Protocol PDF is not loaded (Optional).</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 flex-1 overflow-auto space-y-6" id="results-container">
+                <div class="flex justify-between items-center mb-3">
+                    <p class="text-sm text-slate-500">Step 4: Assess each domain.</p>
+                    <button id="btn-assess-all" onclick="assessAllDomains()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-1.5 rounded text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Assess All Domains
+                    </button>
+                </div>
+                
+                <!-- Domain 1 -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
+                    <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center rounded-t-lg relative group">
+                        <span class="font-semibold text-slate-700 text-xs cursor-help border-b border-dashed border-slate-400">Domain 1: Randomisation process</span>
+                        <div id="tooltip-domain-1" class="absolute left-0 top-full mt-2 w-[28rem] p-3 bg-slate-800 text-white text-xs rounded shadow-2xl hidden group-hover:block z-50 pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 before:content-[''] before:absolute before:bottom-full before:left-6 before:border-4 before:border-transparent before:border-b-slate-800">
+                            Waiting for Guidance PDF...
+                        </div>
+                        <button id="btn-domain-1" onclick="handleAssessClick(event, 1, false)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Assess Domain 1: Randomisation process for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format." title="【Prompt】
+Assess Domain 1: Randomisation process for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format.
+
+(Shift+Click to edit)">Assess</button>
+                    </div>
+                    <textarea id="res-domain-1" class="w-full h-32 p-3 text-sm text-slate-800 focus:outline-none resize-y transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Result will appear here..."></textarea>
+                </div>
+
+                <!-- Domain 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
+                    <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center rounded-t-lg relative group">
+                        <span class="font-semibold text-slate-700 text-xs cursor-help border-b border-dashed border-slate-400">Domain 2: Deviations from intended interventions</span>
+                        <div id="tooltip-domain-2" class="absolute left-0 top-full mt-2 w-[28rem] p-3 bg-slate-800 text-white text-xs rounded shadow-2xl hidden group-hover:block z-50 pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 before:content-[''] before:absolute before:bottom-full before:left-6 before:border-4 before:border-transparent before:border-b-slate-800">
+                            Waiting for Guidance PDF...
+                        </div>
+                        <button id="btn-domain-2" onclick="handleAssessClick(event, 2, false)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Assess Domain 2: Deviations from intended interventions for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format." title="【Prompt】
+Assess Domain 2: Deviations from intended interventions for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format.
+
+(Shift+Click to edit)">Assess</button>
+                    </div>
+                    <textarea id="res-domain-2" class="w-full h-32 p-3 text-sm text-slate-800 focus:outline-none resize-y transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Result will appear here..."></textarea>
+                </div>
+
+                <!-- Domain 3 -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
+                    <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center rounded-t-lg relative group">
+                        <span class="font-semibold text-slate-700 text-xs cursor-help border-b border-dashed border-slate-400">Domain 3: Missing outcome data</span>
+                        <div id="tooltip-domain-3" class="absolute left-0 top-full mt-2 w-[28rem] p-3 bg-slate-800 text-white text-xs rounded shadow-2xl hidden group-hover:block z-50 pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 before:content-[''] before:absolute before:bottom-full before:left-6 before:border-4 before:border-transparent before:border-b-slate-800">
+                            Waiting for Guidance PDF...
+                        </div>
+                        <button id="btn-domain-3" onclick="handleAssessClick(event, 3, false)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Assess Domain 3: Missing outcome data for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format." title="【Prompt】
+Assess Domain 3: Missing outcome data for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format.
+
+(Shift+Click to edit)">Assess</button>
+                    </div>
+                    <textarea id="res-domain-3" class="w-full h-32 p-3 text-sm text-slate-800 focus:outline-none resize-y transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Result will appear here..."></textarea>
+                </div>
+
+                <!-- Domain 4 -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
+                    <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center rounded-t-lg relative group">
+                        <span class="font-semibold text-slate-700 text-xs cursor-help border-b border-dashed border-slate-400">Domain 4: Measurement of the outcome</span>
+                        <div id="tooltip-domain-4" class="absolute left-0 top-full mt-2 w-[28rem] p-3 bg-slate-800 text-white text-xs rounded shadow-2xl hidden group-hover:block z-50 pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 before:content-[''] before:absolute before:bottom-full before:left-6 before:border-4 before:border-transparent before:border-b-slate-800">
+                            Waiting for Guidance PDF...
+                        </div>
+                        <button id="btn-domain-4" onclick="handleAssessClick(event, 4, false)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Assess Domain 4: Measurement of the outcome for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format." title="【Prompt】
+Assess Domain 4: Measurement of the outcome for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format.
+
+(Shift+Click to edit)">Assess</button>
+                    </div>
+                    <textarea id="res-domain-4" class="w-full h-32 p-3 text-sm text-slate-800 focus:outline-none resize-y transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Result will appear here..."></textarea>
+                </div>
+
+                <!-- Domain 5 -->
+                <div class="bg-white rounded-lg shadow-sm border border-slate-200 flex flex-col">
+                    <div class="px-3 py-2 bg-slate-100 border-b border-slate-200 flex justify-between items-center rounded-t-lg relative group">
+                        <span class="font-semibold text-slate-700 text-xs cursor-help border-b border-dashed border-slate-400">Domain 5: Selection of the reported result</span>
+                        <div id="tooltip-domain-5" class="absolute left-0 top-full mt-2 w-[28rem] p-3 bg-slate-800 text-white text-xs rounded shadow-2xl hidden group-hover:block z-50 pointer-events-none transition-opacity duration-200 opacity-0 group-hover:opacity-100 before:content-[''] before:absolute before:bottom-full before:left-6 before:border-4 before:border-transparent before:border-b-slate-800">
+                            Waiting for Guidance PDF...
+                        </div>
+                        <button id="btn-domain-5" onclick="handleAssessClick(event, 5, false)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-xs font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Assess Domain 5: Selection of the reported result for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format." title="【Prompt】
+Assess Domain 5: Selection of the reported result for the attached study PDF using Cochrane RoB 2.0 methodology.
+Evaluate ONLY the signaling questions extracted from the guidance that correspond to this domain. Do not answer questions from other domains.
+For each signaling question, provide a verbatim quote (10-30 words) from the study text justifying your answer in the 'quote' field. The quote must match the text exactly to enable document highlighting.
+If the supporting evidence comes from a figure or table, extract the relevant text and record the identifier (e.g., 'Figure 1', 'Table 2') in 'sourceElement'; otherwise leave it empty.
+Provide detailed step-by-step reasoning for each question and for the overall domain judgement in English.
+
+Optionally evaluate the predicted direction of bias on the estimated effect. Select exactly one of:
+- Favours experimental
+- Favours comparator
+- Towards null
+- Away from null
+- Unpredictable
+[IMPORTANT] Predicting direction of bias is often challenging. Select a specific direction ONLY when explicitly supported by the trial text or grounded in strong epidemiological/statistical logic. If there is uncertainty, select 'Unpredictable'. State your rationale in 'direction_reasoning'.
+Return the response strictly in the specified JSON format.
+
+(Shift+Click to edit)">Assess</button>
+                    </div>
+                    <textarea id="res-domain-5" class="w-full h-32 p-3 text-sm text-slate-800 focus:outline-none resize-y transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Result will appear here..."></textarea>
+                </div>
+
+                <!-- Overall Summary -->
+                <div class="bg-white rounded-lg shadow-md border-2 border-indigo-200 flex flex-col mt-8 mb-20">
+                    <div class="px-3 py-3 bg-indigo-50 border-b border-indigo-200 flex justify-between items-center rounded-t-lg">
+                        <span class="font-bold text-indigo-900 text-sm">Overall Summary</span>
+                        <button id="btn-domain-summary" onclick="handleAssessClick(event, null, true)" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white px-4 py-1.5 rounded text-xs font-bold transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed shrink-0 ml-2" data-prompt="Determine the Overall Risk of Bias for the attached study PDF under Cochrane RoB 2.0.
+The evaluation must assess the effect of assignment to intervention (intention-to-treat / ITT).
+Synthesize the assessments from Domains 1 to 5 strictly adhering to Cochrane RoB 2.0 algorithmic logic:
+- Low risk: Low risk for all domains.
+- Some concerns: Some concerns in at least one domain, but no High risk in any domain.
+- High risk: High risk in at least one domain, or Some concerns for multiple domains in a way that substantially lowers confidence.
+
+Evaluate the overall predicted direction of bias (Favours experimental / Favours comparator / Towards null / Away from null / Unpredictable) with clear justification in 'direction_reasoning'. Output all reasoning in English in the specified JSON format." title="【Prompt】
+Determine the Overall Risk of Bias for the attached study PDF under Cochrane RoB 2.0.
+The evaluation must assess the effect of assignment to intervention (intention-to-treat / ITT).
+Synthesize the assessments from Domains 1 to 5 strictly adhering to Cochrane RoB 2.0 algorithmic logic:
+- Low risk: Low risk for all domains.
+- Some concerns: Some concerns in at least one domain, but no High risk in any domain.
+- High risk: High risk in at least one domain, or Some concerns for multiple domains in a way that substantially lowers confidence.
+
+Evaluate the overall predicted direction of bias (Favours experimental / Favours comparator / Towards null / Away from null / Unpredictable) with clear justification in 'direction_reasoning'. Output all reasoning in English in the specified JSON format.
+
+(Shift+Click to edit)">Assess Summary</button>
+                    </div>
+                    <textarea id="res-summary" class="w-full h-40 p-3 text-sm text-slate-800 focus:outline-none resize-y font-medium transition-all duration-200" oncontextmenu="toggleTextareaSize(event, this)" readonly="" placeholder="Summary will appear here..."></textarea>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <input type="file" id="input-guidance" accept="application/pdf" class="hidden">
+    <input type="file" id="input-study" accept="application/pdf" class="hidden">
+    <input type="file" id="input-protocol" accept="application/pdf" class="hidden">
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900 bg-opacity-60 flex justify-center items-center z-50 transition-opacity hidden">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-lg w-full mx-4 border border-slate-200">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"></path><path d="m21 2-9.6 9.6"></path><circle cx="7.5" cy="15.5" r="5.5"></circle></svg>
+                    <h3 class="text-lg font-bold text-slate-800">Gemini API Settings</h3>
+                </div>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 transition-colors p-1" title="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+            
+            <form onsubmit="return false;" class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">API Key</label>
+                    <div class="relative">
+                        <input type="password" id="api-key-input" autocomplete="off" class="w-full border border-slate-300 rounded px-3 py-2 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="AIzaSy..." value="">
+                        <button type="button" onclick="toggleApiKeyVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+                            <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Get an API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 hover:underline font-medium">Google AI Studio</a>.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                    <label class="block text-sm font-semibold text-blue-600 mb-2 cursor-pointer hover:underline" onclick="fetchAvailableModels()">Usable Gemini models (Click to fetch)</label>
+                    
+                    <div class="mb-3">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Model for Guidance and Target:</label>
+                        <select id="model-select-extraction" class="w-full border border-slate-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                            <option value="gemini-3.1-pro-preview" selected="selected">gemini-3.1-pro-preview</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Model for RoB assessment:</label>
+                        <select id="model-select-assessment" class="w-full border border-slate-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+                            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+                            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                            <option value="gemini-3.1-pro-preview" selected="selected">gemini-3.1-pro-preview</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-3 flex justify-end">
+                        <button type="button" onclick="applySettingsOnly()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded shadow transition-colors text-sm font-medium">Set API Key &amp; Model</button>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-200 mt-2">
+                <button onclick="closeSettingsModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded shadow-sm transition-colors text-sm font-medium">Cancel</button>
+                <button onclick="saveAndDownloadApp(true)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow transition-colors text-sm font-medium">Remove Key &amp; Save App</button>
+                <button onclick="saveAndDownloadApp(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded shadow transition-colors text-sm font-medium">Save App</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Box Modal -->
+    <div id="message-box" class="fixed inset-0 bg-slate-900 bg-opacity-60 hidden flex justify-center items-center z-50 transition-opacity">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-lg w-full mx-4 border border-slate-200">
+            <div class="flex items-start mb-4">
+                <div class="bg-yellow-100 p-2 rounded-full mr-3 shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"></path><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"></path></svg>
+                </div>
+                <div>
+                    <h3 id="message-box-title" class="text-lg font-bold text-slate-800 transition-colors hover:text-blue-600"></h3>
+                    <div id="message-box-question" class="text-sm text-teal-700 mb-1 leading-tight"></div>
+                    <div id="message-box-answer" class="text-sm font-semibold text-indigo-600 mb-1 mt-1"></div>
+                </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded p-3 mb-5 max-h-60 overflow-y-auto">
+                <p id="message-box-content" class="text-slate-700 text-sm whitespace-pre-wrap font-serif leading-relaxed"></p>
+            </div>
+            <div class="text-right">
+                <button onclick="closeMessageBox()" class="bg-slate-800 hover:bg-slate-700 text-white px-5 py-2 rounded shadow transition-colors text-sm font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Edit Modal -->
+    <div id="prompt-edit-modal" class="fixed inset-0 bg-slate-900 bg-opacity-60 flex justify-center items-center z-50 transition-opacity hidden">
+        <div class="bg-white rounded-xl shadow-2xl p-6 max-w-2xl w-full mx-4 border border-slate-200 flex flex-col h-[80vh]">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                    <h3 class="text-lg font-bold text-slate-800" id="prompt-edit-title">Edit Prompt</h3>
+                </div>
+                <button onclick="closePromptEditModal()" class="text-slate-400 hover:text-slate-600 transition-colors p-1" title="Close">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="flex-1 flex flex-col min-h-0 mb-4">
+                <textarea id="prompt-edit-textarea" class="w-full flex-1 border border-slate-300 rounded p-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none font-sans leading-relaxed"></textarea>
+            </div>
+            
+            <div class="flex justify-end gap-3 pt-4 border-t border-slate-200 shrink-0">
+                <button onclick="closePromptEditModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-5 py-2 rounded shadow-sm transition-colors text-sm font-medium">Cancel</button>
+                <button onclick="savePromptEdit()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow transition-colors text-sm font-medium">Save</button>
+            </div>
+        </div>
+    </div>
+
+</body></html>
